@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamVerse – Films · Séries · Animés</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b14;
+    --bg2: #0d1120;
+    --bg3: #111827;
+    --accent: #e63946;
+    --accent2: #ff6b6b;
+    --gold: #f4a261;
+    --anime: #7c3aed;
+    --series: #0ea5e9;
+    --film: #e63946;
+    --text: #f1f5f9;
+    --muted: #64748b;
+    --card-bg: #131929;
+    --border: rgba(255,255,255,0.06);
+  }
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(–bg); }
+::-webkit-scrollbar-thumb { background: var(–accent); border-radius: 4px; }
+
+/* ── NOISE OVERLAY ── */
+body::before {
+content:’’;
+position:fixed;
+inset:0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 9999;
+opacity: .4;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed; top:0; left:0; right:0;
+z-index: 100;
+display: flex; align-items: center; gap: 2rem;
+padding: 0 2rem;
+height: 64px;
+background: linear-gradient(to bottom, rgba(8,11,20,.98), transparent);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–border);
+}
+
+.logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.8rem;
+letter-spacing: .05em;
+color: var(–text);
+text-decoration: none;
+display: flex; align-items: center; gap: .4rem;
+}
+.logo span { color: var(–accent); }
+
+nav .nav-links {
+display: flex; gap: 1.5rem; list-style: none;
+margin-left: .5rem;
+}
+nav .nav-links a {
+color: var(–muted); text-decoration: none;
+font-size: .875rem; font-weight: 500;
+transition: color .2s;
+}
+nav .nav-links a:hover, nav .nav-links a.active { color: var(–text); }
+nav .nav-links a.active { border-bottom: 2px solid var(–accent); padding-bottom:2px; }
+
+.nav-right {
+margin-left: auto;
+display: flex; align-items: center; gap: 1rem;
+}
+
+.search-bar {
+display: flex; align-items: center;
+background: var(–bg3); border: 1px solid var(–border);
+border-radius: 8px; padding: .4rem .8rem; gap: .5rem;
+transition: border-color .2s;
+}
+.search-bar:focus-within { border-color: var(–accent); }
+.search-bar input {
+background: none; border: none; outline: none;
+color: var(–text); font-size: .875rem; width: 180px;
+font-family: inherit;
+}
+.search-bar input::placeholder { color: var(–muted); }
+.search-bar svg { color: var(–muted); flex-shrink:0; }
+
+.btn-primary {
+background: var(–accent); color: #fff;
+border: none; border-radius: 8px;
+padding: .45rem 1.1rem; font-size: .875rem;
+font-weight: 600; cursor: pointer;
+font-family: inherit;
+transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: var(–accent2); transform: scale(1.03); }
+
+.avatar {
+width:36px; height:36px; border-radius:50%;
+background: linear-gradient(135deg, var(–accent), var(–anime));
+display:flex; align-items:center; justify-content:center;
+font-size:.8rem; font-weight:700; cursor:pointer;
+}
+
+/* ── HERO ── */
+.hero {
+position: relative;
+height: 88vh; min-height: 560px;
+display: flex; align-items: flex-end;
+padding: 0 4rem 4rem;
+overflow: hidden;
+}
+
+.hero-bg {
+position: absolute; inset: 0;
+background:
+linear-gradient(to right, rgba(8,11,20,.95) 40%, transparent),
+linear-gradient(to top, rgba(8,11,20,1) 0%, transparent 60%),
+url(‘https://image.tmdb.org/t/p/original/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg’) center/cover no-repeat;
+animation: heroShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroShift {
+from { transform: scale(1); }
+to   { transform: scale(1.04); }
+}
+
+.hero-badge {
+display: inline-flex; align-items: center; gap: .4rem;
+background: var(–accent);
+color: #fff; font-size: .72rem; font-weight: 700;
+text-transform: uppercase; letter-spacing: .1em;
+border-radius: 4px; padding: .25rem .6rem;
+margin-bottom: .8rem;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 560px; }
+
+.hero h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(3rem, 7vw, 5.5rem);
+line-height: 1;
+letter-spacing: .02em;
+margin-bottom: .8rem;
+}
+
+.hero p {
+color: #94a3b8; font-size: 1rem; line-height: 1.65;
+max-width: 440px; margin-bottom: 1.5rem;
+}
+
+.hero-meta {
+display: flex; align-items: center; gap: 1rem;
+margin-bottom: 1.5rem; font-size: .875rem; color: var(–muted);
+}
+.hero-meta .star { color: var(–gold); }
+.hero-meta span { display:flex; align-items:center; gap:.3rem; }
+.hero-meta .dot { width:4px; height:4px; border-radius:50%; background:var(–muted); }
+
+.hero-btns { display: flex; gap: 1rem; }
+
+.btn-watch {
+display: flex; align-items: center; gap: .5rem;
+background: var(–accent); color: #fff;
+border: none; border-radius: 10px;
+padding: .75rem 1.6rem; font-size: .95rem; font-weight: 600;
+cursor: pointer; font-family: inherit;
+transition: background .2s, transform .15s;
+}
+.btn-watch:hover { background: var(–accent2); transform: translateY(-2px); }
+
+.btn-info {
+display: flex; align-items: center; gap: .5rem;
+background: rgba(255,255,255,.1); color: #fff;
+border: 1px solid rgba(255,255,255,.15); border-radius: 10px;
+padding: .75rem 1.4rem; font-size: .95rem; font-weight: 600;
+cursor: pointer; font-family: inherit; backdrop-filter: blur(8px);
+transition: background .2s;
+}
+.btn-info:hover { background: rgba(255,255,255,.18); }
+
+/* ── SECTIONS ── */
+section { padding: 3rem 3rem 1rem; }
+
+.section-header {
+display: flex; align-items: center; justify-content: space-between;
+margin-bottom: 1.4rem;
+}
+
+.section-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.55rem; letter-spacing: .04em;
+display: flex; align-items: center; gap: .6rem;
+}
+
+.section-title .pill {
+font-family: ‘DM Sans’, sans-serif;
+font-size: .68rem; font-weight: 700; text-transform: uppercase;
+letter-spacing: .1em; border-radius: 4px;
+padding: .2rem .55rem;
+}
+.pill-film  { background: rgba(230,57,70,.15); color: var(–film); }
+.pill-serie { background: rgba(14,165,233,.15); color: var(–series); }
+.pill-anime { background: rgba(124,58,237,.15); color: var(–anime); }
+.pill-new   { background: rgba(244,162,97,.15); color: var(–gold); }
+
+.see-all {
+font-size: .82rem; color: var(–muted); text-decoration: none;
+transition: color .2s;
+}
+.see-all:hover { color: var(–accent); }
+
+/* ── CARD GRID ── */
+.card-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+gap: 1rem;
+}
+
+.card {
+background: var(–card-bg);
+border-radius: 12px; overflow: hidden;
+cursor: pointer;
+transition: transform .25s, box-shadow .25s;
+position: relative;
+}
+.card:hover {
+transform: translateY(-6px) scale(1.02);
+box-shadow: 0 20px 40px rgba(0,0,0,.5);
+}
+
+.card-thumb {
+position: relative;
+padding-top: 148%;
+overflow: hidden;
+background: var(–bg3);
+}
+.card-thumb img {
+position: absolute; inset: 0;
+width:100%; height:100%; object-fit:cover;
+transition: transform .4s;
+}
+.card:hover .card-thumb img { transform: scale(1.06); }
+
+.card-overlay {
+position: absolute; inset: 0;
+background: linear-gradient(to top, rgba(8,11,20,.95) 0%, transparent 60%);
+opacity: 0; transition: opacity .25s;
+display: flex; align-items: center; justify-content: center;
+}
+.card:hover .card-overlay { opacity: 1; }
+
+.play-btn {
+width:44px; height:44px; border-radius:50%;
+background: var(–accent);
+display:flex; align-items:center; justify-content:center;
+transform: scale(.7); transition: transform .25s .05s;
+}
+.card:hover .play-btn { transform: scale(1); }
+
+.card-badge {
+position: absolute; top:.5rem; left:.5rem;
+font-size:.65rem; font-weight:700; text-transform:uppercase;
+letter-spacing:.08em; border-radius:4px;
+padding:.2rem .45rem;
+}
+.badge-hd  { background:#1e40af; color:#bfdbfe; }
+.badge-new { background: var(–accent); color:#fff; }
+.badge-top { background: var(–gold); color:#000; }
+
+.card-rating {
+position: absolute; top:.5rem; right:.5rem;
+display:flex; align-items:center; gap:.25rem;
+background: rgba(0,0,0,.6); backdrop-filter:blur(4px);
+border-radius:4px; padding:.2rem .4rem;
+font-size:.7rem; font-weight:700; color:var(–gold);
+}
+
+.card-body { padding: .7rem .8rem .8rem; }
+.card-title { font-size:.82rem; font-weight:600; margin-bottom:.3rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-sub   { font-size:.72rem; color:var(–muted); }
+
+/* ── FEATURED WIDE CARD ── */
+.featured-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem; margin-bottom: 2rem;
+}
+
+.wide-card {
+position: relative; border-radius: 14px; overflow: hidden;
+height: 220px; cursor: pointer;
+transition: transform .25s;
+}
+.wide-card:hover { transform: scale(1.02); }
+.wide-card img {
+width:100%; height:100%; object-fit:cover;
+transition: transform .4s;
+}
+.wide-card:hover img { transform: scale(1.04); }
+.wide-card .wc-overlay {
+position:absolute; inset:0;
+background: linear-gradient(to right, rgba(8,11,20,.9), rgba(8,11,20,.2));
+}
+.wide-card .wc-body {
+position:absolute; inset:0;
+padding:1.4rem;
+display:flex; flex-direction:column; justify-content:flex-end;
+}
+.wide-card .wc-tag {
+font-size:.68rem; font-weight:700; text-transform:uppercase;
+letter-spacing:.1em; border-radius:4px;
+padding:.2rem .5rem; display:inline-block;
+margin-bottom:.5rem; width:fit-content;
+}
+.wc-tag-serie { background: var(–series); color:#fff; }
+.wc-tag-film  { background: var(–film);   color:#fff; }
+.wc-tag-anime { background: var(–anime);  color:#fff; }
+.wide-card h3 { font-family:‘Bebas Neue’,sans-serif; font-size:1.5rem; letter-spacing:.04em; }
+.wide-card p  { font-size:.78rem; color:#94a3b8; margin-top:.3rem; }
+
+/* ── CATEGORIES ── */
+.categories {
+display: flex; gap: .6rem; flex-wrap: wrap;
+margin: 2rem 3rem 0;
+}
+.cat-btn {
+border-radius: 999px; padding: .4rem 1rem;
+font-size: .8rem; font-weight: 600; cursor: pointer;
+border: 1px solid var(–border); background: var(–card-bg);
+color: var(–muted); font-family: inherit;
+transition: all .2s;
+}
+.cat-btn:hover, .cat-btn.active {
+background: var(–accent); color:#fff; border-color:var(–accent);
+}
+.cat-btn.serie-btn.active  { background:var(–series); border-color:var(–series); }
+.cat-btn.anime-btn.active  { background:var(–anime);  border-color:var(–anime); }
+
+/* ── TOP 10 ── */
+.top10-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+gap: .8rem;
+}
+
+.top-card {
+position: relative; cursor: pointer;
+transition: transform .25s;
+}
+.top-card:hover { transform: translateY(-4px); }
+
+.top-number {
+position: absolute; bottom: -8px; left: -4px;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 5rem; line-height:1;
+color: transparent;
+-webkit-text-stroke: 2px var(–bg3);
+text-shadow: none;
+z-index: 2;
+/* stroke trick */
+background: linear-gradient(180deg, #fff 0%, #333 100%);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+filter: drop-shadow(0 2px 8px rgba(0,0,0,.8));
+}
+.top-thumb {
+border-radius: 10px; overflow:hidden;
+padding-top:145%; position:relative;
+background:var(–bg3);
+}
+.top-thumb img {
+position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+
+/* ── ANIME SECTION ── */
+.anime-banner {
+margin: 2rem 3rem;
+background: linear-gradient(135deg, #2d1b69 0%, #1e1b4b 50%, #0d1120 100%);
+border-radius: 16px; padding: 2rem;
+display: flex; align-items: center; justify-content: space-between;
+border: 1px solid rgba(124,58,237,.3);
+position:relative; overflow:hidden;
+}
+.anime-banner::before {
+content:‘アニメ’;
+position:absolute; right:-20px; top:50%; transform:translateY(-50%);
+font-family:‘Noto Sans JP’,sans-serif;
+font-size:8rem; font-weight:700; color:rgba(124,58,237,.08);
+pointer-events:none; white-space:nowrap;
+}
+.anime-banner h2 {
+font-family:‘Bebas Neue’,sans-serif;
+font-size:2rem; letter-spacing:.04em;
+}
+.anime-banner h2 span { color: var(–anime); }
+.anime-banner p { color:#94a3b8; font-size:.875rem; margin-top:.4rem; max-width:380px; }
+.btn-anime {
+background: var(–anime); color:#fff; border:none;
+border-radius:10px; padding:.7rem 1.4rem;
+font-size:.875rem; font-weight:600; cursor:pointer; font-family:inherit;
+transition: opacity .2s, transform .15s;
+}
+.btn-anime:hover { opacity:.85; transform:translateY(-2px); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+display: grid; grid-template-columns: repeat(4,1fr);
+gap:1px; background: var(–border);
+margin: 2rem 3rem;
+border-radius: 14px; overflow: hidden;
+border: 1px solid var(–border);
+}
+.stat-item {
+background: var(–card-bg); padding: 1.5rem;
+text-align: center;
+}
+.stat-item .num {
+font-family:‘Bebas Neue’,sans-serif;
+font-size:2.2rem; letter-spacing:.04em;
+color: var(–accent);
+}
+.stat-item p { font-size:.8rem; color:var(–muted); margin-top:.2rem; }
+
+/* ── CONTINUE WATCHING ── */
+.continue-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+gap: 1rem;
+}
+
+.continue-card {
+background: var(–card-bg); border-radius:12px; overflow:hidden;
+cursor:pointer; position:relative;
+transition: transform .25s;
+}
+.continue-card:hover { transform: translateY(-4px); }
+
+.continue-thumb {
+position:relative; padding-top:56.25%;
+background: var(–bg3);
+}
+.continue-thumb img {
+position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+.progress-bar {
+position:absolute; bottom:0; left:0; right:0; height:3px;
+background: rgba(255,255,255,.1);
+}
+.progress-fill {
+height:100%; background: var(–accent);
+border-radius:2px;
+}
+.continue-body { padding:.75rem .9rem; }
+.continue-title { font-size:.82rem; font-weight:600; }
+.continue-sub   { font-size:.72rem; color:var(–muted); margin-top:.25rem; }
+
+/* ── FOOTER ── */
+footer {
+margin-top: 4rem;
+border-top: 1px solid var(–border);
+padding: 3rem;
+}
+.footer-grid {
+display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+gap: 2rem; margin-bottom: 2rem;
+}
+.footer-brand .logo { margin-bottom:.8rem; display:inline-flex; }
+.footer-brand p { font-size:.82rem; color:var(–muted); line-height:1.65; max-width:280px; }
+.footer-col h4 { font-size:.85rem; font-weight:700; margin-bottom:.9rem; color:var(–text); }
+.footer-col a  { display:block; font-size:.8rem; color:var(–muted); text-decoration:none; margin-bottom:.5rem; transition:color .2s; }
+.footer-col a:hover { color:var(–text); }
+.footer-bottom {
+display:flex; align-items:center; justify-content:space-between;
+padding-top:1.5rem; border-top:1px solid var(–border);
+font-size:.78rem; color:var(–muted);
+}
+.socials { display:flex; gap:.6rem; }
+.social-btn {
+width:32px; height:32px; border-radius:8px;
+background:var(–bg3); border:1px solid var(–border);
+display:flex; align-items:center; justify-content:center;
+cursor:pointer; transition:background .2s;
+color:var(–muted);
+}
+.social-btn:hover { background:var(–accent); color:#fff; }
+
+/* ── MODAL ── */
+.modal-overlay {
+position:fixed; inset:0; z-index:500;
+background:rgba(0,0,0,.85); backdrop-filter:blur(8px);
+display:flex; align-items:center; justify-content:center;
+opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.modal-overlay.open { opacity:1; pointer-events:all; }
+
+.modal {
+background:var(–bg3); border-radius:16px;
+width:min(580px, 92vw); max-height:88vh;
+overflow-y:auto;
+border:1px solid var(–border);
+transform:scale(.95); transition:transform .3s;
+}
+.modal-overlay.open .modal { transform:scale(1); }
+
+.modal-hero {
+position:relative; padding-top:48%;
+background:var(–bg2);
+}
+.modal-hero img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.modal-hero .mh-grad {
+position:absolute;inset:0;
+background:linear-gradient(to top, var(–bg3) 0%, transparent 60%);
+}
+.modal-close {
+position:absolute;top:1rem;right:1rem;
+background:rgba(0,0,0,.5); border:none; border-radius:50%;
+width:36px;height:36px; cursor:pointer;
+display:flex;align-items:center;justify-content:center;
+color:#fff; font-size:1.1rem; transition:background .2s;
+}
+.modal-close:hover { background:var(–accent); }
+
+.modal-body { padding:1.5rem; }
+.modal-body h2 { font-family:‘Bebas Neue’,sans-serif; font-size:2rem; letter-spacing:.04em; }
+.modal-meta { display:flex;gap:.8rem;align-items:center;color:var(–muted);font-size:.8rem;margin:.5rem 0 1rem; flex-wrap:wrap; }
+.modal-meta .star { color:var(–gold); }
+.modal-desc { font-size:.875rem;color:#94a3b8;line-height:1.7; }
+.modal-btns { display:flex;gap:.8rem;margin-top:1.2rem; }
+
+/* ── TOAST ── */
+.toast {
+position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+background:var(–card-bg);border:1px solid var(–border);
+border-radius:10px;padding:.75rem 1.4rem;
+font-size:.85rem; color:var(–text);
+display:flex;align-items:center;gap:.6rem;
+z-index:9998; transition:transform .3s;
+box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+.toast .t-icon { color:var(–accent); font-size:1rem; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+nav .nav-links { display:none; }
+.hero { padding:0 1.5rem 3rem; height:75vh; }
+section { padding:2rem 1.5rem 0; }
+.categories { margin:1.5rem; }
+.featured-row { grid-template-columns:1fr; }
+.stats-bar { grid-template-columns:1fr 1fr; }
+.footer-grid { grid-template-columns:1fr 1fr; }
+.anime-banner { flex-direction:column;gap:1rem;align-items:flex-start; }
+.anime-banner::before { display:none; }
+.card-grid { grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); }
+.search-bar input { width:120px; }
+.anime-banner,
+.stats-bar { margin:1.5rem; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ── NAV ── -->
+
+<nav>
+  <a class="logo" href="#">Stream<span>Verse</span></a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Accueil</a></li>
+    <li><a href="#films">Films</a></li>
+    <li><a href="#series">Séries</a></li>
+    <li><a href="#animes">Animés</a></li>
+    <li><a href="#top10">Top 10</a></li>
+    <li><a href="#continue">Continuer</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-bar">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Chercher un titre…" id="searchInput">
+    </div>
+    <button class="btn-primary" onclick="showToast('🔔 Notifications activées !')">S'abonner</button>
+    <div class="avatar" title="Mon compte">JD</div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Film du moment
+    </div>
+    <h1>Dune: Deuxième Partie</h1>
+    <div class="hero-meta">
+      <span><span class="star">★</span> 8.7</span>
+      <span class="dot"></span>
+      <span>2024</span>
+      <span class="dot"></span>
+      <span>2h46min</span>
+      <span class="dot"></span>
+      <span>Action · Sci-Fi</span>
+    </div>
+    <p>Paul Atréides s'unit aux Fremen pour mener la guerre sainte contre les conspirateurs qui ont détruit sa famille. Affrontant le choix entre l'amour de sa vie et le destin de l'univers connu.</p>
+    <div class="hero-btns">
+      <button class="btn-watch" onclick="openModal('Dune: Deuxième Partie','2024 · 2h46 · Action, Sci-Fi','https://image.tmdb.org/t/p/original/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg','8.7','Paul Atréides s\'unit aux Fremen pour mener une guerre sainte contre ceux qui ont détruit sa famille. Face à un choix déchirant entre amour et destin, il forge son chemin vers une légende terrible.')">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Regarder
+      </button>
+      <button class="btn-info" onclick="openModal('Dune: Deuxième Partie','2024 · 2h46 · Action, Sci-Fi','https://image.tmdb.org/t/p/original/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg','8.7','Paul Atréides s\'unit aux Fremen pour mener une guerre sainte contre ceux qui ont détruit sa famille. Face à un choix déchirant entre amour et destin, il forge son chemin vers une légende terrible.')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Plus d'infos
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── CATEGORIES ── -->
+
+<div class="categories">
+  <button class="cat-btn active" onclick="filterCat(this,'all')">Tout</button>
+  <button class="cat-btn" onclick="filterCat(this,'action')">Action</button>
+  <button class="cat-btn" onclick="filterCat(this,'comedie')">Comédie</button>
+  <button class="cat-btn" onclick="filterCat(this,'thriller')">Thriller</button>
+  <button class="cat-btn" onclick="filterCat(this,'horreur')">Horreur</button>
+  <button class="cat-btn" onclick="filterCat(this,'romance')">Romance</button>
+  <button class="cat-btn" onclick="filterCat(this,'sf')">Sci-Fi</button>
+  <button class="cat-btn" onclick="filterCat(this,'fantastique')">Fantastique</button>
+  <button class="cat-btn serie-btn" onclick="filterCat(this,'serie')">Séries</button>
+  <button class="cat-btn anime-btn" onclick="filterCat(this,'anime')">Animés</button>
+</div>
+
+<!-- ── STATS ── -->
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="num">8 200+</div><p>Films disponibles</p></div>
+  <div class="stat-item"><div class="num">3 400+</div><p>Séries & Episodes</p></div>
+  <div class="stat-item"><div class="num">1 800+</div><p>Animés & OAV</p></div>
+  <div class="stat-item"><div class="num">4K HDR</div><p>Qualité maximale</p></div>
+</div>
+
+<!-- ── CONTINUER ── -->
+
+<section id="continue">
+  <div class="section-header">
+    <div class="section-title">Continuer à regarder <span class="pill pill-new">En cours</span></div>
+  </div>
+  <div class="continue-grid">
+    <div class="continue-card" onclick="openModal('Breaking Bad','S4 · E12 · Série','https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg','9.5','Walter White, un professeur de chimie atteint d\'un cancer, se lance dans la production de méthamphétamine avec son ancien élève Jesse Pinkman.')">
+      <div class="continue-thumb">
+        <img src="https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Breaking Bad" loading="lazy">
+        <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+      </div>
+      <div class="continue-body">
+        <div class="continue-title">Breaking Bad</div>
+        <div class="continue-sub">S4 · E12 — 67% vu</div>
+      </div>
+    </div>
+    <div class="continue-card" onclick="openModal('Attack on Titan','S4 · E28 · Animé','https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg','9.0','Eren et ses alliés affrontent la menace des Titans dans un monde au bord de l\'extinction.')">
+      <div class="continue-thumb">
+        <img src="https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg" alt="AoT" loading="lazy">
+        <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+      </div>
+      <div class="continue-body">
+        <div class="continue-title">Attack on Titan</div>
+        <div class="continue-sub">S4 · E28 — 30% vu</div>
+      </div>
+    </div>
+    <div class="continue-card" onclick="openModal('Interstellar','Film · 2014','https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg','8.7','Un groupe d\'astronautes voyage à travers un trou de ver pour trouver une nouvelle maison pour l\'humanité.')">
+      <div class="continue-thumb">
+        <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" loading="lazy">
+        <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+      </div>
+      <div class="continue-body">
+        <div class="continue-title">Interstellar</div>
+        <div class="continue-sub">Film — 85% vu</div>
+      </div>
+    </div>
+    <div class="continue-card" onclick="openModal('The Last of Us','S2 · E3 · Série','https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg','8.8','Joel et Ellie traversent les États-Unis post-apocalyptiques, luttant pour survivre et se protéger mutuellement.')">
+      <div class="continue-thumb">
+        <img src="https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg" alt="TLOU" loading="lazy">
+        <div class="progress-bar"><div class="progress-fill" style="width:15%"></div></div>
+      </div>
+      <div class="continue-body">
+        <div class="continue-title">The Last of Us</div>
+        <div class="continue-sub">S2 · E3 — 15% vu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FILMS ── -->
+
+<section id="films">
+  <div class="section-header">
+    <div class="section-title">Films populaires <span class="pill pill-film">Films</span></div>
+    <a href="#" class="see-all">Voir tout →</a>
+  </div>
+  <div class="card-grid" id="filmGrid">
+    <!-- JS inject -->
+  </div>
+</section>
+
+<!-- ── FEATURED ── -->
+
+<section>
+  <div class="section-header">
+    <div class="section-title">Tendances du moment <span class="pill pill-new">Nouveau</span></div>
+  </div>
+  <div class="featured-row">
+    <div class="wide-card" onclick="openModal('The Bear','S3 · 2025 · Série','https://image.tmdb.org/t/p/w780/sHFlbKS3WLqMnp9t2ghADIJFnuQ.jpg','8.7','Carmy dirige un restaurant gastronomique à Chicago, jonglant entre perfectionnisme et relations familiales brisées.')">
+      <img src="https://image.tmdb.org/t/p/w780/sHFlbKS3WLqMnp9t2ghADIJFnuQ.jpg" alt="The Bear">
+      <div class="wc-overlay"></div>
+      <div class="wc-body">
+        <span class="wc-tag wc-tag-serie">Série</span>
+        <h3>The Bear</h3>
+        <p>Saison 3 · 2025 · Drama</p>
+      </div>
+    </div>
+    <div class="wide-card" onclick="openModal('Demon Slayer','Saison 4 · Animé','https://image.tmdb.org/t/p/w780/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg','8.8','Tanjiro et ses alliés affrontent les démons les plus puissants pour sauver sa sœur Nezuko.')">
+      <img src="https://image.tmdb.org/t/p/w780/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg" alt="Demon Slayer">
+      <div class="wc-overlay"></div>
+      <div class="wc-body">
+        <span class="wc-tag wc-tag-anime">Animé</span>
+        <h3>Demon Slayer</h3>
+        <p>Saison 4 · 2025 · Action</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERIES ── -->
+
+<section id="series">
+  <div class="section-header">
+    <div class="section-title">Séries du moment <span class="pill pill-serie">Séries</span></div>
+    <a href="#" class="see-all">Voir tout →</a>
+  </div>
+  <div class="card-grid" id="seriesGrid"></div>
+</section>
+
+<!-- ── ANIME BANNER ── -->
+
+<div class="anime-banner">
+  <div>
+    <h2>Le monde de <span>l'Animé</span></h2>
+    <p>Plus de 1 800 titres — des grands classiques aux dernières sorties saison par saison, VF et VOSTFR disponibles.</p>
+  </div>
+  <button class="btn-anime" onclick="document.getElementById('animes').scrollIntoView({behavior:'smooth'})">Explorer les animés →</button>
+</div>
+
+<!-- ── ANIMES ── -->
+
+<section id="animes">
+  <div class="section-header">
+    <div class="section-title">Animés populaires <span class="pill pill-anime">Animés</span></div>
+    <a href="#" class="see-all">Voir tout →</a>
+  </div>
+  <div class="card-grid" id="animeGrid"></div>
+</section>
+
+<!-- ── TOP 10 ── -->
+
+<section id="top10">
+  <div class="section-header">
+    <div class="section-title">Top 10 <span class="pill pill-new">Cette semaine</span></div>
+  </div>
+  <div class="top10-grid" id="top10Grid"></div>
+</section>
+
+<!-- ── FOOTER ── -->
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#">Stream<span>Verse</span></a>
+      <p>Votre destination ultime pour films, séries et animés en streaming HD. Plus de 13 000 titres à portée de clic.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contenu</h4>
+      <a href="#">Films</a>
+      <a href="#">Séries</a>
+      <a href="#">Animés</a>
+      <a href="#">Nouveautés</a>
+      <a href="#">Top 10</a>
+    </div>
+    <div class="footer-col">
+      <h4>Genres</h4>
+      <a href="#">Action</a>
+      <a href="#">Comédie</a>
+      <a href="#">Thriller</a>
+      <a href="#">Science-Fiction</a>
+      <a href="#">Horreur</a>
+    </div>
+    <div class="footer-col">
+      <h4>Aide</h4>
+      <a href="#">Mon compte</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+      <a href="#">CGU</a>
+      <a href="#">Confidentialité</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 StreamVerse · Tous droits réservés</span>
+    <div class="socials">
+      <div class="social-btn" onclick="showToast('Twitter/X non lié 😄')">𝕏</div>
+      <div class="social-btn" onclick="showToast('Instagram non lié 😄')">▶</div>
+      <div class="social-btn" onclick="showToast('Discord non lié 😄')">💬</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── MODAL ── -->
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalIfOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="">
+      <div class="mh-grad"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-btns">
+        <button class="btn-watch" onclick="showToast('▶ Lecture en cours…')">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Regarder
+        </button>
+        <button class="btn-info" onclick="showToast('✅ Ajouté à Ma Liste !')">+ Ma liste</button>
+        <button class="btn-info" onclick="showToast('📤 Lien copié !')">Partager</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+
+<div class="toast" id="toast">
+  <span class="t-icon">✓</span>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+// ── DATA ──
+const films = [
+  { title:'Oppenheimer', year:'2023', genre:'Biopic', rating:'8.9', badge:'HD', img:'https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg', desc:'L\'histoire de J. Robert Oppenheimer et du développement de la bombe atomique.' },
+  { title:'Killers of the Flower Moon', year:'2023', genre:'Crime', rating:'7.6', badge:'HD', img:'https://image.tmdb.org/t/p/w500/dB6jBQCQMMH1wKSGjEHBXhE0H8c.jpg', desc:'Dans les années 1920, une série de meurtres cible les membres de la nation Osage dans l\'Oklahoma.' },
+  { title:'The Zone of Interest', year:'2023', genre:'Drame', rating:'7.4', badge:'HD', img:'https://image.tmdb.org/t/p/w500/hUu9zyZmKuqqFHVKb59saykHQDh.jpg', desc:'La vie quotidienne du commandant d\'Auschwitz et de sa famille, juste à côté du camp.' },
+  { title:'Poor Things', year:'2023', genre:'Fantasy', rating:'7.8', badge:'HD', img:'https://image.tmdb.org/t/p/w500/kCGlIMHnOm8JPXExlQQYnm8LcxV.jpg', desc:'Bella Baxter, une jeune femme ressuscitée par un scientifique excentrique, part explorer le monde.' },
+  { title:'Past Lives', year:'2023', genre:'Romance', rating:'7.9', badge:'HD', img:'https://image.tmdb.org/t/p/w500/k3waqVXSnYQdivpTPqlbwkgEOEL.jpg', desc:'Deux enfants d\'enfance coréens se retrouvent des décennies plus tard et se confrontent à leurs destins.' },
+  { title:'Godzilla Minus One', year:'2023', genre:'Action', rating:'7.9', badge:'TOP', img:'https://image.tmdb.org/t/p/w500/hkxxMIGaiCTmrEArK7J56rvnl6J.jpg', desc:'Dans le Japon d\'après-guerre, un ex-pilote kamikaze affronte Godzilla, symbole de destruction totale.' },
+  { title:'Wonka', year:'2023', genre:'Fantasy', rating:'7.1', badge:'HD', img:'https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRkgogAb.jpg', desc:'L\'histoire des débuts magiques du jeune Willy Wonka avant qu\'il ne crée sa chocolaterie légendaire.' },
+  { title:'Mission Impossible 7', year:'2023', genre:'Action', rating:'7.7', badge:'HD', img:'https://image.tmdb.org/t/p/w500/NNxYkU70HPurnNCSiCjYAmacwm.jpg', desc:'Ethan Hunt et son équipe doivent retrouver une arme terrifiante avant qu\'elle ne tombe entre de mauvaises mains.' },
+];
+
+const series = [
+  { title:'The Bear', year:'S3 2025', genre:'Drama', rating:'8.7', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/sHFlbKS3WLqMnp9t2ghADIJFnuQ.jpg', desc:'Un chef étoilé revient dans le restaurant familial à Chicago après une tragédie familiale.' },
+  { title:'Shogun', year:'S1 2024', genre:'Historique', rating:'8.7', badge:'TOP', img:'https://image.tmdb.org/t/p/w500/7O9AeD9jHFz4LMAnW98bF30JNuH.jpg', desc:'Au Japon féodal, un navigateur anglais se retrouve au cœur d\'une guerre de pouvoir épique.' },
+  { title:'The Last of Us', year:'S2 2025', genre:'Post-Apo', rating:'8.8', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg', desc:'Joel et Ellie traversent un monde post-apocalyptique ravagé par une infection fongique.' },
+  { title:'House of the Dragon', year:'S2 2024', genre:'Fantasy', rating:'8.1', badge:'HD', img:'https://image.tmdb.org/t/p/w500/z2yahl2uefxDCl0nogcRBstwruJ.jpg', desc:'Les origines de la guerre civile Targaryen, deux cents ans avant Game of Thrones.' },
+  { title:'Severance', year:'S2 2025', genre:'Thriller', rating:'8.7', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/lbxOt8ryIbxJfBmSl58p3bT3oLc.jpg', desc:'Des employés subissent une procédure qui sépare chirurgicalement leurs souvenirs personnels du travail.' },
+  { title:'The Penguin', year:'S1 2024', genre:'Crime', rating:'8.5', badge:'HD', img:'https://image.tmdb.org/t/p/w500/acpLSwBFHCCWNmFvVToQjFPAuEa.jpg', desc:'Oz Cobb gravit les échelons du monde criminel de Gotham après la chute du Pingouin.' },
+  { title:'Disclaimer', year:'S1 2024', genre:'Thriller', rating:'7.7', badge:'HD', img:'https://image.tmdb.org/t/p/w500/f3gKlK9vVY4xUcWVqmyGfLBJiPr.jpg', desc:'Une journaliste de renom reçoit un roman qui révèle un terrible secret de son passé.' },
+  { title:'Tulsa King', year:'S2 2025', genre:'Crime', rating:'8.1', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/zvGollE4xczCGGEqKBzEfBQbqHN.jpg', desc:'Un gangster new-yorkais est exilé à Tulsa, Oklahoma, pour étendre le règne de la mafia.' },
+];
+
+const animes = [
+  { title:'Demon Slayer', year:'S4 2025', genre:'Action', rating:'8.8', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg', desc:'Tanjiro Kamado cherche à guérir sa sœur transformée en démon tout en rejoignant le Corps des Pourfendeurs.' },
+  { title:'Attack on Titan', year:'Final', genre:'Action', rating:'9.0', badge:'TOP', img:'https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg', desc:'Eren et ses alliés combattent pour la survie de l\'humanité contre les Titans colossaux.' },
+  { title:'Jujutsu Kaisen', year:'S3 2025', genre:'Shōnen', rating:'8.7', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/lHu1wtNaczFPGFDTrjCSzeLPTKN.jpg', desc:'Yuji Itadori intègre une école secrète pour combattre les fléaux surnaturels qui menacent le Japon.' },
+  { title:'Solo Leveling', year:'S2 2025', genre:'Fantasy', rating:'8.4', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/geCRueV3ElhRTr0xtJuSdJd74vh.jpg', desc:'Sung Jin-Woo, le chasseur le plus faible, acquiert un système unique qui le rend le plus puissant.' },
+  { title:'Vinland Saga', year:'S2', genre:'Historique', rating:'8.8', badge:'HD', img:'https://image.tmdb.org/t/p/w500/uFxtS62e26SIbMaHXhRFcuAiZjW.jpg', desc:'Thorfinn, ancien guerrier viking, cherche la rédemption et une terre de paix au-delà des mers.' },
+  { title:'Spy x Family', year:'S3 2025', genre:'Comédie', rating:'8.5', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/9lFKBtaVIhP7E2Pk0IY1CwTKTMZ.jpg', desc:'Un espion forme une fausse famille avec une tueuse à gages et une petite fille télépathe.' },
+  { title:'Blue Lock', year:'S2 2025', genre:'Sport', rating:'8.2', badge:'NEW', img:'https://image.tmdb.org/t/p/w500/ePXuKdXZuJx8hHMNr2yM4jY2L7Z.jpg', desc:'300 jeunes footballeurs s\'affrontent pour devenir le meilleur buteur égoïste du monde.' },
+  { title:'Frieren', year:'S1', genre:'Fantasy', rating:'9.0', badge:'TOP', img:'https://image.tmdb.org/t/p/w500/vZGECEbVD3xSen3LQPKyz5YHqkA.jpg', desc:'Frieren, une elfe magicienne, part explorer le monde des siècles après avoir sauvé le sien.' },
+];
+
+const top10 = [
+  { title:'Frieren', img:'https://image.tmdb.org/t/p/w500/vZGECEbVD3xSen3LQPKyz5YHqkA.jpg' },
+  { title:'Dune 2', img:'https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg' },
+  { title:'Oppenheimer', img:'https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg' },
+  { title:'The Bear', img:'https://image.tmdb.org/t/p/w500/sHFlbKS3WLqMnp9t2ghADIJFnuQ.jpg' },
+  { title:'Shogun', img:'https://image.tmdb.org/t/p/w500/7O9AeD9jHFz4LMAnW98bF30JNuH.jpg' },
+  { title:'Attack on Titan', img:'https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg' },
+  { title:'Severance', img:'https://image.tmdb.org/t/p/w500/lbxOt8ryIbxJfBmSl58p3bT3oLc.jpg' },
+  { title:'Solo Leveling', img:'https://image.tmdb.org/t/p/w500/geCRueV3ElhRTr0xtJuSdJd74vh.jpg' },
+  { title:'Killers of FM', img:'https://image.tmdb.org/t/p/w500/dB6jBQCQMMH1wKSGjEHBXhE0H8c.jpg' },
+  { title:'Jujutsu Kaisen', img:'https://image.tmdb.org/t/p/w500/lHu1wtNaczFPGFDTrjCSzeLPTKN.jpg' },
+];
+
+// ── RENDER ──
+function makeCard(item, type) {
+  const badgeCls = item.badge==='NEW'?'badge-new':item.badge==='TOP'?'badge-top':'badge-hd';
+  return `
+  <div class="card" onclick="openModal('${item.title.replace(/'/g,"\\'")}','${item.year} · ${item.genre}','${item.img}','${item.rating}','${item.desc.replace(/'/g,"\\'")}')">
+    <div class="card-thumb">
+      <img src="${item.img}" alt="${item.title}" loading="lazy">
+      <div class="card-overlay"><div class="play-btn"><svg width="14" height="14" fill="#fff" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      <span class="card-badge ${badgeCls}">${item.badge}</span>
+      <span class="card-rating">★ ${item.rating}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${item.title}</div>
+      <div class="card-sub">${item.year} · ${item.genre}</div>
+    </div>
+  </div>`;
+}
+
+function makeTop(item, i) {
+  return `
+  <div class="top-card" onclick="showToast('▶ ${item.title} en lecture…')">
+    <div class="top-thumb">
+      <img src="${item.img}" alt="${item.title}" loading="lazy">
+    </div>
+    <div class="top-number">${i+1}</div>
+  </div>`;
+}
+
+document.getElementById('filmGrid').innerHTML   = films.map(f=>makeCard(f,'film')).join('');
+document.getElementById('seriesGrid').innerHTML = series.map(s=>makeCard(s,'serie')).join('');
+document.getElementById('animeGrid').innerHTML  = animes.map(a=>makeCard(a,'anime')).join('');
+document.getElementById('top10Grid').innerHTML  = top10.map((t,i)=>makeTop(t,i)).join('');
+
+// ── MODAL ──
+function openModal(title, meta, img, rating, desc) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMeta').innerHTML = `<span class="star">★</span>${rating}&nbsp;&nbsp;${meta}`;
+  document.getElementById('modalImg').src = img;
+  document.getElementById('modalDesc').textContent = desc;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalIfOutside(e) {
+  if(e.target === document.getElementById('modalOverlay')) closeModal();
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toast').classList.add('show');
+  toastTimer = setTimeout(() => document.getElementById('toast').classList.remove('show'), 3000);
+}
+
+// ── SEARCH ──
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  if(!q) {
+    document.getElementById('filmGrid').innerHTML   = films.map(f=>makeCard(f,'film')).join('');
+    document.getElementById('seriesGrid').innerHTML = series.map(s=>makeCard(s,'serie')).join('');
+    document.getElementById('animeGrid').innerHTML  = animes.map(a=>makeCard(a,'anime')).join('');
+    return;
+  }
+  const filt = arr => arr.filter(i => i.title.toLowerCase().includes(q) || i.genre.toLowerCase().includes(q));
+  document.getElementById('filmGrid').innerHTML   = filt(films).map(f=>makeCard(f,'film')).join('') || '<p style="color:var(--muted);font-size:.85rem;padding:.5rem 0">Aucun résultat</p>';
+  document.getElementById('seriesGrid').innerHTML = filt(series).map(s=>makeCard(s,'serie')).join('') || '<p style="color:var(--muted);font-size:.85rem;padding:.5rem 0">Aucun résultat</p>';
+  document.getElementById('animeGrid').innerHTML  = filt(animes).map(a=>makeCard(a,'anime')).join('') || '<p style="color:var(--muted);font-size:.85rem;padding:.5rem 0">Aucun résultat</p>';
+});
+
+// ── FILTER ──
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast(`Filtre : ${btn.textContent}`);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 80
+    ? 'rgba(8,11,20,.98)'
+    : 'linear-gradient(to bottom, rgba(8,11,20,.98), transparent)';
+});
+</script>
+
+</body>
+</html>
